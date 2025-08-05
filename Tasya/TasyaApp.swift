@@ -6,15 +6,16 @@
 //
 
 import SwiftUI
+import CoreData
 
 @main
 struct TasyaApp: App {
-    let persistenceController = PersistenceController.shared
+    let persistence = PersistenceController.shared
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
-                .environment(\.managedObjectContext, persistenceController.container.viewContext)
+            CategoryGridView()
+                .environment(\.managedObjectContext, persistence.container.viewContext)
         }
     }
 }
